@@ -101,6 +101,17 @@ section[data-testid="stSidebar"] { background: linear-gradient(180deg, #1a1f2b, 
 .empty { border-color: #3dd6c6; background: rgba(61,214,198,.05); }
 </style>''', unsafe_allow_html=True)
 
+st.markdown("""<style>
+.hero2 { border: 1px solid #262c38; border-radius: 18px; overflow: hidden; background: #171b23; margin-top: 18px; box-shadow: 0 12px 40px rgba(106,168,255,.15); }
+.hero2 .banner { height: 150px; background-size: cover; background-position: center; background-color: #1c2a33; }
+.hero2 .hbody { display: flex; gap: 20px; align-items: flex-start; padding: 0 26px 22px 26px; margin-top: -48px; }
+.hero2 .hbody > div { padding-top: 58px; }
+.hero2 .avatar { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #171b23; box-shadow: 0 0 0 3px #3dd6c6; flex: none; background: #171b23; }
+.hero2 .h-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.hero2 .h-meta { color: #8b94a7; margin-top: 4px; }
+.hero2 .h-desc { color: #c3c9d6; margin-top: 8px; max-width: 70ch; font-size: .92rem; }
+</style>""", unsafe_allow_html=True)
+
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 STOP = set("the a an and or of to in on for with is are was were be this that it you your my i we at by from as but not no so if how what why".split())
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -155,11 +166,11 @@ def hero(channel):
     country = f" · {sn['country']}" if sn.get("country") else ""
     desc = html.escape(sn.get("description", "")[:220])
     st.markdown(
-        f'<div class="hero" style="background-image: linear-gradient(180deg, rgba(16,19,25,.15), rgba(16,19,25,.95)), {bg};">'
-        f'<img class="avatar" src="{avatar}">'
+        f'<div class="hero2"><div class="banner" style="background-image: {bg};"></div>'
+        f'<div class="hbody"><img class="avatar" src="{avatar}">'
         f'<div><div class="h-title">{html.escape(sn["title"])}</div>'
         f'<div class="h-meta">{html.escape(sn.get("customUrl", ""))} · Joined {joined}{country}</div>'
-        f'<div class="h-desc">{desc}</div></div></div>',
+        f'<div class="h-desc">{desc}</div></div></div></div>',
         unsafe_allow_html=True,
     )
 
